@@ -1,0 +1,37 @@
+# Syto — скільки місця займає реклама на сторінках джерел, зі знімками екрана. CoLaba Production
+# Actions → «Знімки реклами» → Run workflow. Нічого не змінює; знімки доступні як артефакт запуску.
+name: Знімки реклами
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: 'id джерел через пробіл (порожньо — усі увімкнені; їх багато, запуск триватиме довго)'
+        required: false
+        default: ''
+
+permissions: {}
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm i --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - name: Вимірювання
+        run: node tools/ad_shots.mjs ${{ inputs.ids }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: znimky-reklamy
+          path: tests/ad-shots/
+          if-no-files-found: warn

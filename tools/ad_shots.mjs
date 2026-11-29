@@ -43,13 +43,21 @@ async function measure(page, url) {
       const top = r.top + window.scrollY;
       if (r.width < 40 || r.height < 30) continue;                   // іконки й службові рамки не рахуємо
       if (seen.some((s) => Math.abs(s.top - top) < 8 && Math.abs(s.left - r.left) < 8)) continue; // вкладені блоки
-      seen.push({ top, left: r.left });
       count++;
       total += r.width * r.height;
       const visTop = Math.max(top, 0), visBottom = Math.min(top + r.height, vh);
-      if (visBottom > visTop) firstScreen += Math.min(r.width, vw) * (visBottom - visTop);
+      const area = visBottom > visTop ? Math.min(r.width, vw) * (visBottom - visTop) : 0;
+      firstScreen += area;
+      const src = el.getAttribute('src') || '';
+      const what = (el.tagName.toLowerCase() + (src ? ' ' + (src.split('/')[2] || src).slice(0, 28)
+        : ' ' + ((el.id || el.className || '').toString().trim().split(/\s+/)[0] || '?').slice(0, 28)));
+      seen.push({ top, left: r.left, firstArea: area, what, w: r.width, h: r.height });
     }
-    return { count, firstPct: Math.round((firstScreen / (vw * vh)) * 100), totalPct: Math.round((total / (vw * docH)) * 100) };
+    // перелік того, що саме порахували рекламою на першому екрані: інакше службовий банер (згода на cookie,
+    // заклик до пожертв) не відрізнити від справжнього оголошення, маючи лише відсотки
+    const onFirst = seen.filter((x) => x.firstArea > 0).sort((a, b) => b.firstArea - a.firstArea).slice(0, 4)
+      .map((x) => `${x.what} ${Math.round(x.w)}×${Math.round(x.h)}`);
+    return { count, firstPct: Math.round((firstScreen / (vw * vh)) * 100), totalPct: Math.round((total / (vw * docH)) * 100), onFirst };
   }, AD_SELECTOR);
 }
 
@@ -77,7 +85,7 @@ for (const s of sources) {
     const ok = got.filter((g) => g.count !== undefined);
     if (!ok.length) { rows.push({ s, error: got[0]?.error ?? 'сторінка не відкрилася' }); continue; }
     const avg = (f) => Math.round(ok.reduce((a, g) => a + g[f], 0) / ok.length);
-    rows.push({ s, count: avg('count'), first: avg('firstPct'), total: avg('totalPct') });
+    rows.push({ s, count: avg('count'), first: avg('firstPct'), total: avg('totalPct'), onFirst: [...new Set(ok.flatMap((g) => g.onFirst ?? []))].slice(0, 4) });
   } catch (e) { rows.push({ s, error: String(e.message).slice(0, 50) }); }
 }
 await browser.close();
@@ -86,6 +94,7 @@ console.log('1-й екран | уся стор. | блоків | джерело'
 for (const r of rows) {
   if (r.error) { console.log(`     ?    |     ?     |    ?   | ${r.s.name} (${r.s.id}) — ${r.error}`); continue; }
   console.log(`   ${String(r.first).padStart(3)}%   |    ${String(r.total).padStart(3)}%    |   ${String(r.count).padStart(2)}   | ${r.s.name} (${r.s.id})`);
+  if (r.onFirst?.length) console.log(`          на першому екрані: ${r.onFirst.join(' · ')}`);
 }
 const bad = rows.filter((r) => (r.first ?? 0) >= 30);
 console.log(`\nПеревірено ${rows.length}. Реклама займає 30%+ першого екрана: ${bad.length}${bad.length ? ' — ' + bad.map((r) => r.s.id).join(', ') : ''}.`);

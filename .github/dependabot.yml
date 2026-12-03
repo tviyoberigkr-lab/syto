@@ -1,0 +1,15 @@
+# Syto — Dependabot. CoLaba Production
+# Дії GitHub у workflow закріплені точним хешем коміту (03.12, перевірка безпеки): підмінена мітка версії
+# у чужому репозиторії більше не потрапить у наші запуски сама. Щоб хеші не застаріли, раз на місяць Dependabot
+# відкриває ОДИН запит на злиття з оновленими хешами — його треба переглянути й злити вручну.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "дії GitHub"

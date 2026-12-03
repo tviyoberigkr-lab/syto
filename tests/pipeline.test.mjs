@@ -421,7 +421,7 @@ test('справжній sources.json коректний', async () => {
   for (const s of sources) {
     assert.ok(!ids.has(s.id), `дубль id ${s.id}`); ids.add(s.id);
     assert.match(s.feed, /^https?:\/\//);
-    assert.ok(['independent', 'public', 'state', 'exile', 'factcheck'].includes(s.type));
+    assert.ok(['independent', 'public', 'state', 'exile', 'factcheck', 'video'].includes(s.type));
     assert.ok(['ukraine', 'world', 'tech', 'fakes'].includes(s.cat));
     assert.ok(['uk', 'en', 'ru'].includes(s.lang));
     assert.ok(s.trust >= 1 && s.trust <= 3);
@@ -714,4 +714,79 @@ test('ЗБІРКА: файл кандидатів пишеться й накоп
   const r2 = await run({ ANTHROPIC_API_KEY: 'test' }, {}, r.dir);
   const a2 = JSON.parse(await readFile(join(r2.dir, 'cache/abbr.json'), 'utf8'));
   assert.ok(a2.items.length >= a1.items.length);
+});
+
+// ---------- відео з YouTube (03.12.2026) ----------
+const ytFeed = (entries) => `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+<title>Dmytro Cybersecurity</title>${entries.map((e) => `
+<entry><id>yt:video:${e.vid}</id><yt:videoId>${e.vid}</yt:videoId><title>${e.title}</title>
+<link rel="alternate" href="${e.href ?? 'https://www.youtube.com/watch?v=' + e.vid}"/>
+<published>${new Date(e.ts).toISOString()}</published>
+<media:group><media:title>${e.title}</media:title><media:thumbnail url="https://i1.ytimg.com/vi/${e.vid}/hqdefault.jpg" width="480" height="360"/>
+<media:description>${e.desc ?? ''}</media:description></media:group></entry>`).join('')}
+</feed>`;
+const ytSrc = { id: 'yt', name: 'Dmytro Cybersecurity', lang: 'uk', cat: 'tech', type: 'video', trust: 2 };
+
+test('ВІДЕО: стрічка YouTube розбирається, shorts і биті id відкидаються, опис без посилань і таймкодів', () => {
+  const xml = ytFeed([
+    { vid: 'mmK17RIJ3wk', title: 'Нові наслідки зламів! Не без ШІ | Кіберновини 22 листопада', ts: NOW - 50 * 3600e3,
+      desc: 'Огляд кібератак тижня: хмара ВПС США, 1Password, SAP.\nПідписуйтесь на канал!\nhttps://t.me/x\n00:00 Вступ\n#кібербезпека' },
+    { vid: 'shortAAAAAA', title: 'Короткий ролик про фішинг сьогодні', ts: NOW - 3600e3, href: 'https://www.youtube.com/shorts/shortAAAAAA' },
+    { vid: 'bad', title: 'Відео з битим ідентифікатором', ts: NOW - 3600e3 },
+    { vid: 'oldAAAAAAAA', title: 'Кіберновини місячної давнини', ts: NOW - 200 * 3600e3 },
+  ]);
+  const { items, dropped } = normalizeItems(parseFeed(xml), ytSrc, NOW);
+  assert.equal(items.length, 1);
+  assert.equal(dropped, 3);
+  assert.equal(items[0].url, 'https://www.youtube.com/watch?v=mmK17RIJ3wk');
+  assert.equal(items[0].vid, 'mmK17RIJ3wk');
+  assert.equal(items[0].lang, 'uk');
+  assert.equal(items[0].summary, 'Огляд кібератак тижня: хмара ВПС США, 1Password, SAP.');
+});
+
+test('ВІДЕО: англійський заголовок отримує мову en (піде на переклад)', () => {
+  const xml = ytFeed([{ vid: 'abcdefghijk', title: 'New consequences of the hacks | Cybernews', ts: NOW - 3600e3 }]);
+  assert.equal(normalizeItems(parseFeed(xml), ytSrc, NOW).items[0].lang, 'en');
+});
+
+test('ВІДЕО: окрема картка в «Техно та ШІ» на третьому місці, не групується з новинами й не підтверджує їх', async () => {
+  const { assemble } = await import('../pipeline/lib.mjs');
+  const sources = [ytSrc,
+    { id: 'a', name: 'A', lang: 'en', cat: 'tech', type: 'independent', trust: 3 },
+    { id: 'b', name: 'B', lang: 'en', cat: 'tech', type: 'independent', trust: 3 }];
+  const items = [
+    { id: 'v1', title: 'Хакери зламали хмару ВПС США — огляд', url: 'https://www.youtube.com/watch?v=mmK17RIJ3wk', vid: 'mmK17RIJ3wk', ts: NOW - 30 * 3600e3, summary: '', src: 'yt', lang: 'uk' },
+    { id: 'n1', title: 'Hackers breached US Air Force cloud platform', url: 'https://a.example/1', ts: NOW - 3600e3, summary: '', src: 'a', lang: 'en' },
+    { id: 'n2', title: 'Nvidia unveils new AI chip for data centers', url: 'https://a.example/2', ts: NOW - 2 * 3600e3, summary: '', src: 'a', lang: 'en' },
+    { id: 'n3', title: 'OpenAI releases a new reasoning model', url: 'https://b.example/3', ts: NOW - 3 * 3600e3, summary: '', src: 'b', lang: 'en' },
+  ];
+  for (const it of items) it.cmp = it.title;
+  const { tabs, stories } = assemble(items, sources, NOW);
+  assert.equal(tabs.tech[2], 'v1');
+  const v = stories.find((s) => s.id === 'v1');
+  assert.equal(v.status, 'video');
+  assert.equal(v.vid, 'mmK17RIJ3wk');
+  assert.ok(stories.filter((s) => s.id !== 'v1').every((s) => s.sources.every((x) => x.id !== 'yt')));
+  assert.ok(!tabs.ukraine.includes('v1') && !tabs.world.includes('v1'));
+});
+
+test('ВІДЕО: збірка кладе обкладинку на сайт (data/v/<id>.jpg), а битий відповідь — без обкладинки', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'syto-yt-'));
+  const sourcesPath = join(dir, 'sources.json');
+  await writeFile(sourcesPath, JSON.stringify({ sources: [{ ...ytSrc, feed: 'https://www.youtube.com/feeds/videos.xml?channel_id=X' }] }));
+  const jpg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(2000, 1)]);
+  const fetchImpl = async (url) => {
+    if (url.includes('/feeds/')) return new Response(ytFeed([
+      { vid: 'mmK17RIJ3wk', title: 'Нові наслідки зламів | Кіберновини', ts: NOW - 3600e3 },
+      { vid: 'zzzzzzzzzzz', title: 'Ще один огляд кібератак тижня', ts: NOW - 7200e3 }]), { status: 200, headers: { 'content-type': 'application/atom+xml' } });
+    if (url.includes('mmK17RIJ3wk')) return new Response(jpg, { status: 200, headers: { 'content-type': 'image/jpeg' } });
+    return new Response('<html>', { status: 200, headers: { 'content-type': 'text/html' } });
+  };
+  const r = await build({ sourcesPath, outPath: join(dir, 'out/news.json'), cachePath: join(dir, 'c/tr.json'), classesPath: join(dir, 'c/cl.json'), abbrPath: join(dir, 'c/ab.json'), storePath: join(dir, 'c/it.json'), retryPauseMs: 0, env: {}, fetchImpl, now: NOW, log: () => {} });
+  const vids = r.data.stories.filter((s) => s.status === 'video');
+  assert.equal(vids.length, 2);
+  assert.equal(vids.find((s) => s.vid === 'mmK17RIJ3wk').thumb, 'data/v/mmK17RIJ3wk.jpg');
+  assert.equal(vids.find((s) => s.vid === 'zzzzzzzzzzz').thumb, undefined);
+  assert.equal((await readFile(join(dir, 'out/v/mmK17RIJ3wk.jpg'))).length, jpg.length);
 });

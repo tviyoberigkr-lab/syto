@@ -31,6 +31,20 @@ async function fetchFeed(url, fetchImpl, timeoutMs, retryPauseMs = 0) {
   throw lastErr;
 }
 
+/** Завантажує обкладинку відео (320×180) з i.ytimg.com. Повертає ім'я файла або null — без обкладинки картка теж працює. */
+async function fetchThumb(vid, dir, fetchImpl, timeoutMs) {
+  if (!/^[\w-]{11}$/.test(String(vid))) return null;
+  try {
+    const res = await fetchImpl(`https://i.ytimg.com/vi/${vid}/mqdefault.jpg`, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok || !/^image\/jpe?g/i.test(res.headers.get('content-type') ?? '')) return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 500 || buf.length > 300e3 || buf[0] !== 0xff || buf[1] !== 0xd8) return null; // справжній JPEG, розумного розміру
+    await mkdir(dir, { recursive: true });
+    await writeFile(resolve(dir, vid + '.jpg'), buf);
+    return vid + '.jpg';
+  } catch { return null; }
+}
+
 export async function build({
   sourcesPath = resolve(ROOT, 'sources.json'),
   outPath = resolve(ROOT, 'site/data/news.json'),
@@ -72,7 +86,7 @@ export async function build({
   } catch { /* першого разу сховища ще немає */ }
   for (const it of all) byId.set(it.id, it); // свіже з мережі має перевагу
   const items = [...byId.values()];
-  const storeSnapshot = JSON.stringify(items.map(({ id, title, url, ts, summary, src, lang }) => ({ id, title, url, ts, summary, src, lang })));
+  const storeSnapshot = JSON.stringify(items.map(({ id, title, url, ts, summary, src, lang, vid }) => ({ id, title, url, ts, summary, src, lang, ...(vid ? { vid } : {}) })));
 
   let cache = {};
   try { cache = JSON.parse(await readFile(cachePath, 'utf8')); } catch { /* першого разу кешу ще немає */ }
@@ -82,7 +96,8 @@ export async function build({
   let classes = {};
   try { classes = JSON.parse(await readFile(classesPath, 'utf8')); } catch { /* першого разу кешу ще немає */ }
   const provider = pickProvider(env);
-  const cl = await classifyItems(items, classes, { provider, maxNew: env.CLASSIFY_MAX_NEW === undefined || env.CLASSIFY_MAX_NEW === '' ? 400 : Number(env.CLASSIFY_MAX_NEW), fetchImpl, now });
+  // відео не мають рубрик (вони лише в «Техно та ШІ») — класифікатор їм не потрібен, зайві запити не платимо
+  const cl = await classifyItems(items.filter((i) => !i.vid), classes, { provider, maxNew: env.CLASSIFY_MAX_NEW === undefined || env.CLASSIFY_MAX_NEW === '' ? 400 : Number(env.CLASSIFY_MAX_NEW), fetchImpl, now });
 
   // Прості теми — дешевою моделлю (рішення Романа 26.11 про витрати): тематичні стрічки (спорт, авто,
   // курйози, сад) і технологічні видання. Новини війни, політики, економіки й фактчек лишаються на головній
@@ -100,6 +115,12 @@ export async function build({
   abbr = mergeAbbrCandidates(abbr, items, now);
 
   const { tabs, stories } = assemble(items, sources, now);
+  // Обкладинки відео кладемо на сам сайт (data/v/<id>.jpg): політика безпеки дозволяє картинки лише зі свого
+  // адресу, а читач не звертається до серверів Google, поки сам не натисне на відео.
+  for (const s of stories.filter((x) => x.status === 'video')) {
+    const thumb = await fetchThumb(s.vid, resolve(dirname(outPath), 'v'), fetchImpl, timeoutMs);
+    if (thumb) s.thumb = 'data/v/' + thumb;
+  }
   const okFeeds = health.filter((h) => h.ok).length;
   const data = {
     generatedAt: new Date(now).toISOString(),

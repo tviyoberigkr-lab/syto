@@ -8,7 +8,10 @@ import { withStaticGloss } from './gloss.mjs';
 export const WINDOW_HOURS = 48;        // новини старші за це не показуємо
 export const FAKES_WINDOW_HOURS = 168;  // спростування виходять рідше й лишаються актуальними довше — тиждень
 export const GARDEN_WINDOW_HOURS = 720; // «Сад і город»: поради сезонні («коли садити часник»), видання пишуть раз на тиждень — місяць
-export const windowFor = (source) => (source?.sub === 'garden' ? GARDEN_WINDOW_HOURS : source?.cat === 'fakes' ? FAKES_WINDOW_HOURS : WINDOW_HOURS);
+export const VIDEO_WINDOW_HOURS = 168; // відеоогляди (YouTube) виходять раз на тиждень — показуємо тиждень
+export const windowFor = (source) => (source?.sub === 'garden' ? GARDEN_WINDOW_HOURS : source?.cat === 'fakes' ? FAKES_WINDOW_HOURS : source?.type === 'video' ? VIDEO_WINDOW_HOURS : WINDOW_HOURS);
+export const MAX_VIDEOS = 2;           // у «Техно та ШІ» — не більше двох найсвіжіших відео
+export const VIDEO_SLOT = 2;           // відео стоять одразу після двох головних новин розділу
 export const CLUSTER_GAP_HOURS = 36;   // максимум між двома повідомленнями про одну подію
 export const SIM_THRESHOLD = 0.5;      // поріг схожості заголовків
 export const PER_FEED_LIMIT = 30;      // беремо не більше N найсвіжіших з кожної стрічки
@@ -115,10 +118,18 @@ export function parseFeed(xml) {
       summary: text(i.description), date: text(i.pubDate) || text(i['dc:date']),
     }));
   } else if (doc?.feed) {
-    raw = arr(doc.feed.entry).map((e) => ({
-      title: text(e.title), link: atomLink(e),
-      summary: text(e.summary) || text(e.content), date: text(e.published) || text(e.updated),
-    }));
+    raw = arr(doc.feed.entry).map((e) => {
+      const r = {
+        title: text(e.title), link: atomLink(e),
+        summary: text(e.summary) || text(e.content), date: text(e.published) || text(e.updated),
+      };
+      // Стрічка каналу YouTube (Atom): ідентифікатор відео й опис лежать в yt:videoId і media:group.
+      if (e['yt:videoId'] != null) {
+        r.videoId = text(e['yt:videoId']);
+        if (!r.summary) r.summary = text(arr(e['media:group'])[0]?.['media:description']);
+      }
+      return r;
+    });
   } else if (doc?.['rdf:RDF']) {
     raw = arr(doc['rdf:RDF'].item).map((i) => ({
       title: text(i.title), link: text(i.link),
@@ -130,21 +141,40 @@ export function parseFeed(xml) {
   return raw;
 }
 
+// ---------- відео з YouTube (рішення Романа 03.12.2026) ----------
+// Опис відео на YouTube — це посилання, таймкоди, хештеги й заклики підписатися. Беремо лише перші рядки зі змістом.
+const VIDEO_JUNK = /https?:\/\/|www\.|^\s*#|^\s*\d{1,2}:\d{2}|підпис|подпис|subscribe|patreon|donat|монобанк|monobank|телеграм|telegram|instagram|facebook|tiktok/i;
+export function videoSummary(desc) {
+  const lines = String(desc ?? '').slice(0, MAX_RAW).split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !VIDEO_JUNK.test(l));
+  return cleanText(lines.slice(0, 3).join(' '), 240);
+}
+const VIDEO_ID = /^[\w-]{11}$/;
+// Мова відео визначається за заголовком: канал може випускати ролики різними мовами.
+const detectLang = (title, fallback) => (/[іїєґ]/i.test(title) ? 'uk' : /[ыэёъ]/i.test(title) ? 'ru' : /[а-я]/i.test(title) ? 'uk' : /[a-z]/i.test(title) ? 'en' : fallback);
+
 /** Нормалізує записи однієї стрічки: чистить, відкидає биті, старі й із майбутнього. */
 export function normalizeItems(raw, source, now = Date.now()) {
   const out = [];
   let dropped = 0;
+  const isVideo = source.type === 'video';
   for (const r of raw.slice(0, MAX_RAW_ITEMS)) {
     const title = cleanText(r.title, 220);
-    const url = safeUrl(r.link);
+    let url = safeUrl(r.link);
+    let vid;
+    if (isVideo) {
+      // лише звичайні відео (/watch?v=…); короткі ролики (/shorts/) і биті ідентифікатори відкидаємо
+      vid = String(r.videoId ?? '').trim();
+      url = VIDEO_ID.test(vid) && /^https:\/\/(?:www\.)?youtube\.com\/watch\?/.test(url) ? 'https://www.youtube.com/watch?v=' + vid : '';
+    }
     const ts = Date.parse(r.date);
     const age = (now - ts) / 3600e3;
     if (!title || title.length < 8 || !url || !Number.isFinite(ts) || age > windowFor(source) || age < -1) { dropped++; continue; }
     out.push({
       id: createHash('sha1').update(url).digest('hex').slice(0, 12),
       title, url, ts: Math.min(ts, now),
-      summary: cleanText(r.summary, 240),
-      src: source.id, lang: source.lang,
+      summary: isVideo ? videoSummary(r.summary) : cleanText(r.summary, 240),
+      src: source.id, lang: isVideo ? detectLang(title, source.lang) : source.lang,
+      ...(isVideo ? { vid } : {}),
     });
   }
   out.sort((a, b) => b.ts - a.ts);
@@ -374,7 +404,9 @@ export function buildStory(members, srcMap, now = Date.now()) {
 export function assemble(items, sources, now = Date.now()) {
   const srcMap = new Map(sources.map((s) => [s.id, s]));
   const facts = items.filter((i) => srcMap.get(i.src)?.type === 'factcheck');
-  const news = items.filter((i) => srcMap.get(i.src) && srcMap.get(i.src).type !== 'factcheck');
+  // Відео — окремо: авторський огляд не групується з новинами й не рахується як підтвердження.
+  const videos = items.filter((i) => srcMap.get(i.src)?.type === 'video');
+  const news = items.filter((i) => srcMap.get(i.src) && !['factcheck', 'video'].includes(srcMap.get(i.src).type));
   const stories = clusterItems(news).map((g) => buildStory(g, srcMap, now));
   stories.sort((a, b) => b.score - a.score || b.lastTs - a.lastTs);
   const tabs = { ukraine: [], world: [], tech: [], fakes: [] };
@@ -402,6 +434,21 @@ export function assemble(items, sources, now = Date.now()) {
     };
   });
   tabs.fakes = fakeStories.map((f) => f.id);
+  // Відео в «Техно та ШІ»: найсвіжіші MAX_VIDEOS, одразу після VIDEO_SLOT головних новин — щоб тижневий огляд
+  // не опускався на дно стрічки через вік, але й не витісняв гарячі новини з першого екрана.
+  const videoStories = videos.sort((a, b) => b.ts - a.ts).slice(0, MAX_VIDEOS).map((v) => {
+    const s = srcMap.get(v.src);
+    const vTitle = v.titleUk || v.title;
+    const vSum = v.lang === 'uk' ? v.summary : (v.summaryUk || '');
+    const gloss = glossFor(withStaticGloss(vTitle, v.titleUk ? v.titleGloss : null), withStaticGloss(vSum, v.lang !== 'uk' && v.summaryUk ? v.summaryGloss : null));
+    return {
+      id: v.id, title: vTitle, summary: vSum, ...(gloss ? { gloss } : {}), url: v.url, vid: v.vid, ts: v.ts, lastTs: v.ts,
+      status: 'video', confirmations: 0, clickbait: false, translated: !!v.titleUk, cats: ['tech'], score: 0,
+      sources: [{ id: s.id, name: s.name, type: s.type, lang: v.lang, url: v.url, title: v.title, ts: v.ts }],
+    };
+  });
+  const at = Math.min(VIDEO_SLOT, tabs.tech.length);
+  tabs.tech.splice(at, 0, ...videoStories.map((v) => v.id));
   const used = new Set([...tabs.ukraine, ...tabs.world, ...tabs.tech]);
-  return { tabs, stories: [...stories.filter((s) => used.has(s.id)), ...fakeStories] };
+  return { tabs, stories: [...stories.filter((s) => used.has(s.id)), ...fakeStories, ...videoStories] };
 }

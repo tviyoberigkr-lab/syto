@@ -11,7 +11,7 @@
   };
   var TYPE_LABEL = {
     independent: 'незалежне ЗМІ', public: 'суспільний мовник', state: 'державне ЗМІ',
-    exile: 'незалежне ЗМІ у вигнанні', factcheck: 'фактчекери'
+    exile: 'незалежне ЗМІ у вигнанні', factcheck: 'фактчекери', video: 'авторський відеоогляд, YouTube'
   };
   var LANG_LABEL = { uk: 'українською', en: 'англійською', ru: 'російською' };
   // Рубрики (підкатегорії) у розділах «Україна» і «Світ». Коди й порядок — як у pipeline/subs.mjs.
@@ -149,6 +149,7 @@
     if (story.status === 'confirmed') return el('span', 'badge b-confirmed', '✔ Підтверджено · ' + n + ' ' + plural(n, 'незалежне джерело', 'незалежні джерела', 'незалежних джерел'));
     if (story.status === 'single') return el('span', 'badge b-single', '● Одне джерело');
     if (story.status === 'state') return el('span', 'badge b-state', '▲ Лише державне ЗМІ');
+    if (story.status === 'video') return el('span', 'badge b-video', '▶ Відео · авторський огляд');
     return el('span', 'badge b-factcheck', '✖ Спростування');
   }
 
@@ -158,6 +159,20 @@
     badges.appendChild(badge(story));
     if (story.clickbait) badges.appendChild(el('span', 'badge b-loud', 'Крикливий заголовок'));
     li.appendChild(badges);
+    // Відео: обкладинка зі значком ▶ (картинка лежить на сайті Syto); натискання відкриває YouTube.
+    if (story.status === 'video' && /^https:\/\/www\.youtube\.com\/watch\?v=/.test(String(story.url))) {
+      var tl = link(story.url, null, 'thumb');
+      tl.setAttribute('aria-label', 'Дивитися відео на YouTube: ' + story.title);
+      if (story.thumb && /^data\/v\/[\w-]{11}\.jpg$/.test(story.thumb)) {
+        var img = el('img');
+        img.src = story.thumb; img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 180;
+        tl.appendChild(img);
+      } else {
+        tl.classList.add('no-img');
+      }
+      tl.appendChild(el('span', 'play', '▶'));
+      li.appendChild(tl);
+    }
     var gl = story.gloss || {};
     var h = el('h3');
     var hBox = fillWithTerms(h, story.title, gl.title, story.url);
@@ -173,7 +188,7 @@
     story.sources.forEach(function (s) { if (names.indexOf(s.name) < 0) names.push(s.name); });
     var shown = names.slice(0, 2).join(', ') + (names.length > 2 ? ' та ще ' + (names.length - 2) : '');
     var subName = story.sub && SUBS[story.sub] && TAB_SUBS[state.tab] ? SUBS[story.sub] + ' · ' : '';
-    li.appendChild(el('p', 'meta', subName + shown + ' · ' + ago(story.lastTs || story.ts, now) + (story.translated ? ' · переклад ШІ' : '')));
+    li.appendChild(el('p', 'meta', subName + shown + ' · ' + ago(story.lastTs || story.ts, now) + (story.translated ? ' · переклад ШІ' : '') + (story.status === 'video' ? ' · дивитися на YouTube' : '')));
 
     var det = el('details');
     det.appendChild(el('summary', null, story.sources.length > 1 ? 'Хто про це пише (' + story.sources.length + ')' : 'Першоджерело'));
@@ -258,6 +273,7 @@
      ['b-state', '▲ Лише державне ЗМІ', 'Повідомляє тільки державне видання. Це офіційна позиція влади, а не незалежна перевірка.'],
      ['b-loud', 'Крикливий заголовок', 'Заголовок тисне на емоції. Такі новини Syto опускає нижче.'],
      ['b-factcheck', '✖ Спростування', 'Фактчекери перевірили поширене твердження і пояснили, що з ним не так.'],
+     ['b-video', '▶ Відео · авторський огляд', 'Відеоогляд автора на YouTube (у розділі «Техно та ШІ»). Це погляд однієї людини, а не матеріал редакції, тому в підтвердження новин він не рахується. Натисніть на картку — відео відкриється на YouTube.'],
      ['term-sample', '«синє слово»', 'Сленг, вузький термін або скорочення на кшталт «NYT». Натисніть на нього — під текстом з’явиться коротке пояснення. Відомі скорочення пояснює словник Syto (однаково в усіх новинах), решту — ШІ разом із перекладом, тому таких пояснень більше в новинах іноземних редакцій.']
     ].forEach(function (r) {
       var li = el('li');

@@ -93,6 +93,37 @@ test('одне джерело не підтверджує саме себе', ()
   assert.equal(g.length, 2);
 });
 
+test('одна подія не розпадається на дві картки через порядок надходження (Баффетт, 03.12.2026)', () => {
+  // Живі заголовки: BBC і Meduza склалися в окрему групу раніше, ніж Свобода, яка схожа і на ту групу, і на основну.
+  const H = 3600e3;
+  const mk = (src, h, title) => ({ id: src, src, title, cmp: title, ts: NOW - 10 * H + h * H });
+  const g = clusterItems([
+    mk('skynews', 0, 'Помер легендарний американський інвестор і мільярдер Воррен Баффетт'),
+    mk('bbc-uk', 0.8, 'Помер Воррен Баффетт. Як його гроші допомагають Україні'),
+    mk('ukrinform', 1, 'У 96 років помер американський мільярдер і благодійник Воррен Баффет'),
+    mk('meduza', 6, 'Помер Воррен Баффетт'),
+    mk('svoboda', 6.2, 'Помер американський мільярдер Воррен Баффет'),
+  ]);
+  assert.equal(g.length, 1);
+  assert.equal(g[0].length, 5);
+});
+
+test('злиття груп не зводить разом два повідомлення одного видання', () => {
+  const mk = (src, title) => ({ id: src + title.length, src, title, cmp: title, ts: NOW });
+  const g = clusterItems([
+    mk('a', 'Помер американський мільярдер Воррен Баффет'),
+    mk('a', 'Помер Воррен Баффетт'),
+    mk('b', 'Воррен Баффетт помер'),
+  ]);
+  assert.equal(g.length, 2);
+});
+
+test('тематичні й технологічні стрічки справді йдуть дешевою моделлю (позначка ставилась уже після перекладу)', async () => {
+  const { data, logs } = await run({ ANTHROPIC_API_KEY: 'test' });
+  assert.ok(data.stats.translation.cheap > 0, logs.join('\n'));
+  assert.ok(data.stats.translation.cheap < data.stats.translation.translated);
+});
+
 test('parseReply перевіряє довжину відповіді перекладача', () => {
   assert.deepEqual(parseReply('Ось: ["а","б"]', 2), ['а', 'б']);
   assert.throws(() => parseReply('["а"]', 2));

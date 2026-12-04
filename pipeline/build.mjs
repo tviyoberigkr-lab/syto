@@ -88,6 +88,16 @@ export async function build({
   const items = [...byId.values()];
   const storeSnapshot = JSON.stringify(items.map(({ id, title, url, ts, summary, src, lang, vid }) => ({ id, title, url, ts, summary, src, lang, ...(vid ? { vid } : {}) })));
 
+  // Прості теми — дешевою моделлю (рішення Романа 26.11 про витрати): тематичні стрічки (спорт, авто,
+  // курйози, сад) і технологічні видання. Новини війни, політики, економіки й фактчек лишаються на головній
+  // моделі: там ціна помилки в перекладі висока. Позначку треба ставити ДО перекладу: до 04.12.2026 вона стояла
+  // після нього, і дешева модель не отримала жодного тексту.
+  const srcById = new Map(sources.map((s) => [s.id, s]));
+  for (const it of items) {
+    const s = srcById.get(it.src);
+    if (s && (s.sub || s.cat === 'tech')) it.cheap = true;
+  }
+
   let cache = {};
   try { cache = JSON.parse(await readFile(cachePath, 'utf8')); } catch { /* першого разу кешу ще немає */ }
   const tr = await translateItems(items, cache, { provider: pickProvider(env), maxNew: env.TRANSLATE_MAX_NEW === undefined || env.TRANSLATE_MAX_NEW === '' ? 400 : Number(env.TRANSLATE_MAX_NEW), fetchImpl, now });
@@ -98,15 +108,6 @@ export async function build({
   const provider = pickProvider(env);
   // відео не мають рубрик (вони лише в «Техно та ШІ») — класифікатор їм не потрібен, зайві запити не платимо
   const cl = await classifyItems(items.filter((i) => !i.vid), classes, { provider, maxNew: env.CLASSIFY_MAX_NEW === undefined || env.CLASSIFY_MAX_NEW === '' ? 400 : Number(env.CLASSIFY_MAX_NEW), fetchImpl, now });
-
-  // Прості теми — дешевою моделлю (рішення Романа 26.11 про витрати): тематичні стрічки (спорт, авто,
-  // курйози, сад) і технологічні видання. Новини війни, політики, економіки й фактчек лишаються на головній
-  // моделі: там ціна помилки в перекладі висока.
-  const srcById = new Map(sources.map((s) => [s.id, s]));
-  for (const it of items) {
-    const s = srcById.get(it.src);
-    if (s && (s.sub || s.cat === 'tech')) it.cheap = true;
-  }
 
   // Кандидати у словник скорочень: збираються самі щовипуску, пояснення Клод дописує руками раз на тиждень.
   let abbr = { items: [] };

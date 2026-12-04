@@ -10,7 +10,8 @@ export const FAKES_WINDOW_HOURS = 168;  // спростування виходя
 export const GARDEN_WINDOW_HOURS = 720; // «Сад і город»: поради сезонні («коли садити часник»), видання пишуть раз на тиждень — місяць
 export const VIDEO_WINDOW_HOURS = 168; // відеоогляди (YouTube) виходять раз на тиждень — показуємо тиждень
 export const windowFor = (source) => (source?.sub === 'garden' ? GARDEN_WINDOW_HOURS : source?.cat === 'fakes' ? FAKES_WINDOW_HOURS : source?.type === 'video' ? VIDEO_WINDOW_HOURS : WINDOW_HOURS);
-export const MAX_VIDEOS = 2;           // у «Техно та ШІ» — не більше двох найсвіжіших відео
+export const MAX_VIDEOS = 3;           // у «Техно та ШІ» — не більше трьох найсвіжіших відео (04.12: 2 → 3, щоб Shorts не витісняли тижневий огляд)
+export const MAX_VIDEOS_PER_CHANNEL = 2; // і не більше двох з одного каналу
 export const VIDEO_SLOT = 2;           // відео стоять одразу після двох головних новин розділу
 export const CLUSTER_GAP_HOURS = 36;   // максимум між двома повідомленнями про одну подію
 export const SIM_THRESHOLD = 0.5;      // поріг схожості заголовків
@@ -162,9 +163,12 @@ export function normalizeItems(raw, source, now = Date.now()) {
     let url = safeUrl(r.link);
     let vid;
     if (isVideo) {
-      // лише звичайні відео (/watch?v=…); короткі ролики (/shorts/) і биті ідентифікатори відкидаємо
+      // звичайні відео (/watch?v=…); короткі ролики (/shorts/) — лише з каналів, яким це дозволено ("shorts": true
+      // у sources.json, рішення Романа 04.12.2026); биті ідентифікатори відкидаємо. Посилання завжди /watch?v=… —
+      // так YouTube відкриває і Shorts, а застосунок перевіряє саме такий вигляд адреси.
       vid = String(r.videoId ?? '').trim();
-      url = VIDEO_ID.test(vid) && /^https:\/\/(?:www\.)?youtube\.com\/watch\?/.test(url) ? 'https://www.youtube.com/watch?v=' + vid : '';
+      const okLink = /^https:\/\/(?:www\.)?youtube\.com\/watch\?/.test(url) || (source.shorts === true && /^https:\/\/(?:www\.)?youtube\.com\/shorts\//.test(url));
+      url = VIDEO_ID.test(vid) && okLink ? 'https://www.youtube.com/watch?v=' + vid : '';
     }
     const ts = Date.parse(r.date);
     const age = (now - ts) / 3600e3;
@@ -405,7 +409,13 @@ export function assemble(items, sources, now = Date.now()) {
   const srcMap = new Map(sources.map((s) => [s.id, s]));
   const facts = items.filter((i) => srcMap.get(i.src)?.type === 'factcheck');
   // Відео — окремо: авторський огляд не групується з новинами й не рахується як підтвердження.
-  const videos = items.filter((i) => srcMap.get(i.src)?.type === 'video');
+  // Канал із "onlyTech": true (змішані теми, рішення Романа 04.12.2026) — лише ролики про ІТ, ШІ й кібербезпеку:
+  // мітка класифікатора tech або технологічні слова в заголовку. Решта його роликів у Syto не потрапляє.
+  const videos = items.filter((i) => {
+    const s = srcMap.get(i.src);
+    if (s?.type !== 'video') return false;
+    return !s.onlyTech || i.cls === 'tech' || isTech(i.title) || (i.titleUk && isTech(i.titleUk));
+  });
   const news = items.filter((i) => srcMap.get(i.src) && !['factcheck', 'video'].includes(srcMap.get(i.src).type));
   const stories = clusterItems(news).map((g) => buildStory(g, srcMap, now));
   stories.sort((a, b) => b.score - a.score || b.lastTs - a.lastTs);
@@ -436,7 +446,12 @@ export function assemble(items, sources, now = Date.now()) {
   tabs.fakes = fakeStories.map((f) => f.id);
   // Відео в «Техно та ШІ»: найсвіжіші MAX_VIDEOS, одразу після VIDEO_SLOT головних новин — щоб тижневий огляд
   // не опускався на дно стрічки через вік, але й не витісняв гарячі новини з першого екрана.
-  const videoStories = videos.sort((a, b) => b.ts - a.ts).slice(0, MAX_VIDEOS).map((v) => {
+  const perChannel = new Map();
+  const videoStories = videos.sort((a, b) => b.ts - a.ts).filter((v) => {
+    const n = perChannel.get(v.src) ?? 0;
+    perChannel.set(v.src, n + 1);
+    return n < MAX_VIDEOS_PER_CHANNEL;
+  }).slice(0, MAX_VIDEOS).map((v) => {
     const s = srcMap.get(v.src);
     const vTitle = v.titleUk || v.title;
     const vSum = v.lang === 'uk' ? v.summary : (v.summaryUk || '');

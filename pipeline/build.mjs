@@ -96,8 +96,10 @@ export async function build({
   let classes = {};
   try { classes = JSON.parse(await readFile(classesPath, 'utf8')); } catch { /* першого разу кешу ще немає */ }
   const provider = pickProvider(env);
-  // відео не мають рубрик (вони лише в «Техно та ШІ») — класифікатор їм не потрібен, зайві запити не платимо
-  const cl = await classifyItems(items.filter((i) => !i.vid), classes, { provider, maxNew: env.CLASSIFY_MAX_NEW === undefined || env.CLASSIFY_MAX_NEW === '' ? 400 : Number(env.CLASSIFY_MAX_NEW), fetchImpl, now });
+  // відео не мають рубрик (вони лише в «Техно та ШІ») — класифікатор їм не потрібен, зайві запити не платимо;
+  // виняток — канали зі змішаними темами ("onlyTech": true): мітка tech вирішує, чи показувати ролик (04.12.2026)
+  const onlyTechSrc = new Set(sources.filter((s) => s.onlyTech).map((s) => s.id));
+  const cl = await classifyItems(items.filter((i) => !i.vid || onlyTechSrc.has(i.src)), classes, { provider, maxNew: env.CLASSIFY_MAX_NEW === undefined || env.CLASSIFY_MAX_NEW === '' ? 400 : Number(env.CLASSIFY_MAX_NEW), fetchImpl, now });
 
   // Прості теми — дешевою моделлю (рішення Романа 26.11 про витрати): тематичні стрічки (спорт, авто,
   // курйози, сад) і технологічні видання. Новини війни, політики, економіки й фактчек лишаються на головній

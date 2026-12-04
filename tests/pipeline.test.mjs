@@ -790,3 +790,31 @@ test('ВІДЕО: збірка кладе обкладинку на сайт (da
   assert.equal(vids.find((s) => s.vid === 'zzzzzzzzzzz').thumb, undefined);
   assert.equal((await readFile(join(dir, 'out/v/mmK17RIJ3wk.jpg'))).length, jpg.length);
 });
+
+// ---------- Shorts і канали зі змішаними темами (04.12.2026) ----------
+const shSrc = { id: 'np', name: 'Нові правила', lang: 'uk', cat: 'tech', type: 'video', shorts: true, onlyTech: true, trust: 1 };
+
+test('SHORTS: каналу з "shorts": true короткі ролики дозволені й отримують посилання /watch?v=; іншим — ні', () => {
+  const xml = ytFeed([{ vid: 'JejB0NP4cOo', title: 'ШІ-агенти зламали головних мисливців за хакерами для ФБР', ts: NOW - 3600e3, href: 'https://www.youtube.com/shorts/JejB0NP4cOo' }]);
+  const ok = normalizeItems(parseFeed(xml), shSrc, NOW).items;
+  assert.equal(ok.length, 1);
+  assert.equal(ok[0].url, 'https://www.youtube.com/watch?v=JejB0NP4cOo');
+  assert.equal(normalizeItems(parseFeed(xml), ytSrc, NOW).items.length, 0);
+});
+
+test('SHORTS: з каналу "onlyTech" у «Техно та ШІ» йдуть лише технологічні ролики; не більше 2 з каналу і 3 загалом', async () => {
+  const { assemble } = await import('../pipeline/lib.mjs');
+  const sources = [ytSrc, shSrc];
+  const v = (id, src, title, h, extra = {}) => ({ id, title, url: 'https://www.youtube.com/watch?v=' + id.padEnd(11, 'x'), vid: id.padEnd(11, 'x'), ts: NOW - h * 3600e3, summary: '', src, lang: 'uk', cmp: title, ...extra });
+  const items = [
+    v('s1', 'np', 'ШІ-агенти зламали мисливців за хакерами ФБР', 1),
+    v('s2', 'np', 'Чиновники 20 років шукали печатку', 2),                        // не техно — не показуємо
+    v('s3', 'np', 'Як соцмережа втратила мільйон паролів', 3, { cls: 'tech' }),   // техно за міткою класифікатора
+    v('s4', 'np', 'Хакери поклали сервери гри за ніч', 4, { cls: 'tech' }),       // третій з каналу — поза лімітом
+    v('d1', 'yt', 'Кіберновини тижня', 30),
+  ];
+  const { tabs, stories } = assemble(items, sources, NOW);
+  const vids = stories.filter((s) => s.status === 'video').map((s) => s.id);
+  assert.deepEqual(vids, ['s1', 's3', 'd1']);
+  assert.ok(!vids.includes('s2') && !tabs.tech.includes('s2'));
+});

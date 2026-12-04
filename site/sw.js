@@ -1,10 +1,12 @@
 // Syto — службовий працівник: застосунок відкривається без інтернету й показує останні збережені новини.
 // CoLaba Production
-const VERSION = 'syto-v9'; // v9: картки відео з YouTube у «Техно та ШІ» (03.12)
+const VERSION = 'syto-v10'; // v10: новини зберігаються вже при встановленні, офлайн працює з першого відкриття (04.12)
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Новини — теж одразу: перший запит застосунку йде ще повз службового працівника, і без цього людина, яка
+  // відкрила Syto один раз і лишилася без світла, бачила порожню стрічку. Невдача тут встановлення не зриває.
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL).then(() => c.add('data/news.json').catch(() => {}))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('syto-') && k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

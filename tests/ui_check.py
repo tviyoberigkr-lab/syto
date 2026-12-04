@@ -193,6 +193,18 @@ async def main():
             check(back['left'] == 0 and back['pressed'] == 'Трохи сміху', 'після повернення у вкладку ряд знову від «Усе», вибір збережено')
             await tpage.screenshot(path=os.path.join(ROOT, 'tests/shot-touch-subs.png'))
             await tctx.close()
+            # ---- офлайн із ПЕРШОГО відкриття (04.12): людина зайшла один раз і лишилася без світла ----
+            print('[first] перше відкриття, потім без інтернету')
+            fctx = await b.new_context(viewport={'width': 390, 'height': 844}, locale='uk-UA')
+            fpage = await fctx.new_page()
+            await fpage.goto(f'http://127.0.0.1:{PORT}/'); await fpage.wait_for_selector('.card')
+            await fpage.evaluate('navigator.serviceWorker.ready.then(() => true)'); await fpage.wait_for_timeout(500)
+            await fctx.set_offline(True)
+            await fpage.reload()
+            try: await fpage.wait_for_selector('.card', timeout=8000); first_off = await fpage.locator('.card').count()
+            except Exception: first_off = 0
+            check(first_off > 0, f'без інтернету новини є вже після першого відкриття ({first_off} карток)')
+            await fctx.close()
 
             # ---- комп'ютер: вікно 1280x800, мишка (25.11) ----
             print('[desktop] сайт у вікні 1280x800')

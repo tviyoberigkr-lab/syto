@@ -336,7 +336,35 @@ export function clusterItems(items) {
       clusters.push({ members: [{ item: it, st }], lastTs: it.ts });
     }
   }
+  mergeClusters(clusters);
   return clusters.map((c) => c.members.map((m) => m.item));
+}
+
+// Другий прохід: жадібний перший прохід кладе повідомлення в найсхожішу на ту мить групу, тож одна подія
+// може розпастися на дві групи (Meduza пише «Умер Уоррен Баффетт» раніше за всіх і стає окремою групою,
+// а пізніші повідомлення збираються навколо іншого заголовка). Зливаємо групи, якщо якась пара повідомлень
+// із них схожа не менше за поріг, вони близькі в часі й не мають спільного джерела.
+function mergeClusters(clusters) {
+  const gap = CLUSTER_GAP_HOURS * 3600e3;
+  for (let changed = true; changed;) {
+    changed = false;
+    for (let i = 0; i < clusters.length; i++) {
+      const a = clusters[i];
+      for (let j = i + 1; j < clusters.length; j++) {
+        const b = clusters[j];
+        if (a.members.some((x) => b.members.some((y) => x.item.src === y.item.src))) continue;
+        let s = 0;
+        for (const x of a.members) for (const y of b.members) {
+          if (Math.abs(x.item.ts - y.item.ts) <= gap) s = Math.max(s, similarity(x.st, y.st));
+        }
+        if (s < SIM_THRESHOLD) continue;
+        a.members.push(...b.members);
+        a.lastTs = Math.max(a.lastTs, b.lastTs);
+        clusters.splice(j--, 1);
+        changed = true;
+      }
+    }
+  }
 }
 
 /**

@@ -118,6 +118,12 @@ test('злиття груп не зводить разом два повідом
   assert.equal(g.length, 2);
 });
 
+test('тематичні й технологічні стрічки справді йдуть дешевою моделлю (позначка ставилась уже після перекладу)', async () => {
+  const { data, logs } = await run({ ANTHROPIC_API_KEY: 'test' });
+  assert.ok(data.stats.translation.cheap > 0, logs.join('\n'));
+  assert.ok(data.stats.translation.cheap < data.stats.translation.translated);
+});
+
 test('parseReply перевіряє довжину відповіді перекладача', () => {
   assert.deepEqual(parseReply('Ось: ["а","б"]', 2), ['а', 'б']);
   assert.throws(() => parseReply('["а"]', 2));

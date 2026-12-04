@@ -1,6 +1,6 @@
 // Syto — службовий працівник: застосунок відкривається без інтернету й показує останні збережені новини.
 // CoLaba Production
-const VERSION = 'syto-v9'; // v9: картки відео з YouTube у «Техно та ШІ» (03.12)
+const VERSION = 'syto-v10'; // v10: нижня панель розділів помітніша за рубрики (01.12) + картки відео (03.12)
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

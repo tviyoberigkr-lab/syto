@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:42:42.484Z",
+ "updated": "2027-01-01T05:51:09.049Z",
  "items": [
   {
    "w": "РДА",
@@ -22,7 +22,7 @@
    "n": 4,
    "peak": 12,
    "firstSeen": 1796147455582,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Традицію Святвечора в Україні, Литві та Польщі внесли до списку ЮНЕСКО"
   },
   {
@@ -94,7 +94,7 @@
    "n": 2,
    "peak": 7,
    "firstSeen": 1796028322788,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Рейтинг WTA. Світоліна та Костюк залишаються першій десятці, Ястремська повернулася у топ-100"
   },
   {
@@ -102,7 +102,7 @@
    "n": 2,
    "peak": 7,
    "firstSeen": 1797933047139,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "ВСУ поразили железнодорожную часть Крымского моста"
   },
   {
@@ -110,7 +110,7 @@
    "n": 1,
    "peak": 7,
    "firstSeen": 1795715729893,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Україна вперше збила реактивний шахед власною лазерною системою ППО Blysk (ВІДЕО)"
   },
   {
@@ -118,7 +118,7 @@
    "n": 1,
    "peak": 7,
    "firstSeen": 1796046640724,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "КМІС: 64% українців проголосували б за вступ до ЄС, у травні таких було 70%"
   },
   {
@@ -126,7 +126,7 @@
    "n": 1,
    "peak": 7,
    "firstSeen": 1795798079908,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Російський дрон влучив у головний корпус Харківського авіаційного інституту (ФОТО)"
   },
   {
@@ -147,10 +147,10 @@
   },
   {
    "w": "FPV",
-   "n": 3,
+   "n": 2,
    "peak": 6,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Російський FPV-дрон атакував місію Червоного Хреста у Слов’янську"
   },
   {
@@ -158,7 +158,7 @@
    "n": 1,
    "peak": 6,
    "firstSeen": 1796046640724,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "У Росії виявили майже вдвічі більше випадків ВІЛ, ніж в усіх країнах ЄС і ЄЕЗ разом узятих. Росія не надала ВООЗ даних п"
   },
   {
@@ -187,10 +187,10 @@
   },
   {
    "w": "MCG",
-   "n": 4,
+   "n": 3,
    "peak": 5,
    "firstSeen": 1798624251833,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Gritty Smith leads Australia's riposte to make a game of MCG Test"
   },
   {
@@ -198,7 +198,7 @@
    "n": 2,
    "peak": 5,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "FCC схвалила план SpaceX вивести в космос до 1 мільйона супутників для дата-центрів"
   },
   {
@@ -206,7 +206,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1797861043167,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Nepalese FM visits UN peacekeeper base after deadly Israeli strike"
   },
   {
@@ -214,7 +214,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796305839939,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "АНБ США, Apple, Google, OpenAI та ще п’ять ІТ-гігантів заявили про потребу терміново замінити системи шифрування через д"
   },
   {
@@ -222,7 +222,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "«Реал» розгромив ПСВ і продовжує лідирувати у Лізі чемпіонів УЄФА"
   },
   {
@@ -230,7 +230,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796291441211,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Російський безпілотник упав біля посольства ФРН у Києві, загинули щонайменше четверо людей. Напередодні постраждала рези"
   },
   {
@@ -358,7 +358,7 @@
    "n": 3,
    "peak": 4,
    "firstSeen": 1797961844589,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Toyota’s larger electric SUV went 268 miles on a charge, but these EVs went farther"
   },
   {
@@ -366,7 +366,7 @@
    "n": 3,
    "peak": 4,
    "firstSeen": 1798667063566,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Israel joining UNICEF board despite killing over 20,000 children"
   },
   {
@@ -374,7 +374,7 @@
    "n": 2,
    "peak": 4,
    "firstSeen": 1798048255888,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Печерський суд постановив стягнути із ZN.UA та Інни Ведернікової понад 461 тис. грн судових витрат"
   },
   {
@@ -382,23 +382,15 @@
    "n": 2,
    "peak": 4,
    "firstSeen": 1798624251833,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "В СИЗО отправили полковника Алексея Тарчука, возглавлявшего учебные центры во Владимирской и Ленинградской областях"
-  },
-  {
-   "w": "IPO",
-   "n": 1,
-   "peak": 4,
-   "firstSeen": 1795639727811,
-   "lastSeen": 1798760562484,
-   "sample": "Розпродаж технологічних акцій відновився: Nvidia подешевшала на 5%, а Anthropic опустилася нижче ціни IPO — як це було"
   },
   {
    "w": "UAE",
    "n": 1,
    "peak": 4,
    "firstSeen": 1797861043167,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Twelve killed after lorry hits bus on highway in UAE's Sharjah"
   },
   {
@@ -406,16 +398,8 @@
    "n": 1,
    "peak": 4,
    "firstSeen": 1798033861206,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Revolut допустил изменение правил обслуживания клиентов после смягчения банковских санкций ЕС против россиян"
-  },
-  {
-   "w": "ОП",
-   "n": 1,
-   "peak": 4,
-   "firstSeen": 1796104248621,
-   "lastSeen": 1798760562484,
-   "sample": "Майно родини ексзаступниці голови ОП вивели з-під арешту"
   },
   {
    "w": "ABC",
@@ -448,6 +432,14 @@
    "firstSeen": 1796320241997,
    "lastSeen": 1797083434936,
    "sample": "Перемоги NAVI та FUT, Vitality поступилася G2 — результати першого раунду третьої стадії PGL Major Singapore 2026"
+  },
+  {
+   "w": "IPO",
+   "n": 0,
+   "peak": 4,
+   "firstSeen": 1795639727811,
+   "lastSeen": 1798760562484,
+   "sample": "Розпродаж технологічних акцій відновився: Nvidia подешевшала на 5%, а Anthropic опустилася нижче ціни IPO — як це було"
   },
   {
    "w": "MVP",
@@ -546,6 +538,14 @@
    "sample": "7 корпус ДШВ: НРК-камікадзе \"винесли\" ворожу піхоту з бліндажа на Гуляйпільському напрямку"
   },
   {
+   "w": "ОП",
+   "n": 0,
+   "peak": 4,
+   "firstSeen": 1796104248621,
+   "lastSeen": 1798760562484,
+   "sample": "Майно родини ексзаступниці голови ОП вивели з-під арешту"
+  },
+  {
    "w": "ПОВТОР",
    "n": 0,
    "peak": 4,
@@ -594,27 +594,35 @@
    "sample": "ФБК: влада Сербії видала паспорти синові Кадирова та десяткам інших людей із оточення Путіна"
   },
   {
+   "w": "LA",
+   "n": 3,
+   "peak": 3,
+   "firstSeen": 1798782669049,
+   "lastSeen": 1798782669049,
+   "sample": "Tornado hits LA as powerful storm upends California New Year celebrations"
+  },
+  {
    "w": "NHS",
    "n": 3,
    "peak": 3,
    "firstSeen": 1798725047366,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "NHS using private ambulance firms to respond to millions of 999 calls"
   },
   {
-   "w": "WNBL",
+   "w": "NSW",
    "n": 3,
    "peak": 3,
-   "firstSeen": 1798760562484,
-   "lastSeen": 1798760562484,
-   "sample": "WNBL insists it is not affected by recent refereeing controversies"
+   "firstSeen": 1798782669049,
+   "lastSeen": 1798782669049,
+   "sample": "Ute driver charged with murder after alleged hit-and-run that killed motorcyclist in NSW"
   },
   {
    "w": "РНБО",
    "n": 3,
    "peak": 3,
    "firstSeen": 1798760562484,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Експорт зброї перевищив довоєнні показники: секретар РНБО Клименко підбив підсумки 2026 року"
   },
   {
@@ -622,7 +630,7 @@
    "n": 2,
    "peak": 3,
    "firstSeen": 1798447597735,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Australia stumbles into untimely transition, with NZ poised to profit"
   },
   {
@@ -630,31 +638,31 @@
    "n": 2,
    "peak": 3,
    "firstSeen": 1797683255676,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "ООН схвалила виведення UNIFIL з Лівану після майже 50 років"
+  },
+  {
+   "w": "WNBL",
+   "n": 2,
+   "peak": 3,
+   "firstSeen": 1798760562484,
+   "lastSeen": 1798782669049,
+   "sample": "WNBL insists it is not affected by recent refereeing controversies"
   },
   {
    "w": "CR-V",
    "n": 1,
    "peak": 3,
    "firstSeen": 1798048255888,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "View Interior Photos of the 2027 Honda CR-V Hybrid Sport Touring"
-  },
-  {
-   "w": "ISS",
-   "n": 1,
-   "peak": 3,
-   "firstSeen": 1798609845071,
-   "lastSeen": 1798760562484,
-   "sample": "Two astronauts complete third spacewalk to fix broken ISS pump"
   },
   {
    "w": "LIV",
    "n": 1,
    "peak": 3,
    "firstSeen": 1795773043691,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Фалдо закликає зірок LIV «скинутися» для фірм, яким не заплатили"
   },
   {
@@ -662,7 +670,7 @@
    "n": 1,
    "peak": 3,
    "firstSeen": 1798055986362,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Independent MP pushes bill to kill off Hobart stadium"
   },
   {
@@ -670,7 +678,7 @@
    "n": 1,
    "peak": 3,
    "firstSeen": 1798437046896,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "England shred SA top order before battling Bavuma fifty and Root injury scare"
   },
   {
@@ -678,7 +686,7 @@
    "n": 1,
    "peak": 3,
    "firstSeen": 1798638646728,
-   "lastSeen": 1798760562484,
+   "lastSeen": 1798782669049,
    "sample": "Высланная из ФРГ вместе с матерью 4-летняя девочка находится в шоке, а власти так и не объяснили нарушение требования ОО"
   },
   {
@@ -834,6 +842,14 @@
    "sample": "Iran war live: IRGC threatens to break US blockade ‘whenever we decide’"
   },
   {
+   "w": "ISS",
+   "n": 0,
+   "peak": 3,
+   "firstSeen": 1798609845071,
+   "lastSeen": 1798760562484,
+   "sample": "Two astronauts complete third spacewalk to fix broken ISS pump"
+  },
+  {
    "w": "ISU",
    "n": 0,
    "peak": 3,
@@ -944,22 +960,6 @@
    "firstSeen": 1798476869261,
    "lastSeen": 1798696246839,
    "sample": "Papers: Alexander-Arnold to reject PL return"
-  },
-  {
-   "w": "PURL",
-   "n": 0,
-   "peak": 3,
-   "firstSeen": 1796219441774,
-   "lastSeen": 1798739444628,
-   "sample": "«Усе, що обіцяли, уже в Україні, але у виробництва є межа»: Рютте про передачу перехоплювачів PAC-3 у межах програми PUR"
-  },
-  {
-   "w": "SIPRI",
-   "n": 0,
-   "peak": 3,
-   "firstSeen": 1796665840521,
-   "lastSeen": 1798728121546,
-   "sample": "SIPRI: Доходи компаній ВПК у всьому світі б'ють рекорди на тлі воєн"
   }
  ]
 }

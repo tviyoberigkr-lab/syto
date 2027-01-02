@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T05:50:40.379Z",
+ "updated": "2027-01-02T09:50:43.233Z",
  "items": [
   {
    "w": "РДА",
@@ -14,15 +14,15 @@
    "n": 1,
    "peak": 13,
    "firstSeen": 1796305839939,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Уряд за 11 місяців залучив від продажу/обміну ОВДП майже ₴426 мільярдів - НБУ"
   },
   {
    "w": "ЮНЕСКО",
-   "n": 4,
+   "n": 2,
    "peak": 12,
    "firstSeen": 1796147455582,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Традицію Святвечора в Україні, Литві та Польщі внесли до списку ЮНЕСКО"
   },
   {
@@ -30,7 +30,7 @@
    "n": 1,
    "peak": 12,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Голова Футбольної асоціації мала підписати NDA, щоб ознайомитися з документами ФІФА щодо розпродажу квитків на чемпіонат"
   },
   {
@@ -94,7 +94,7 @@
    "n": 7,
    "peak": 7,
    "firstSeen": 1796028322788,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Рейтинг WTA. Світоліна та Костюк залишаються першій десятці, Ястремська повернулася у топ-100"
   },
   {
@@ -102,7 +102,7 @@
    "n": 3,
    "peak": 7,
    "firstSeen": 1797933047139,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "ВСУ поразили железнодорожную часть Крымского моста"
   },
   {
@@ -150,7 +150,7 @@
    "n": 2,
    "peak": 6,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Російський FPV-дрон атакував місію Червоного Хреста у Слов’янську"
   },
   {
@@ -186,11 +186,19 @@
    "sample": "СБС: Нездотонований дрон допоміг зірвати штурм росіян у Запорізькій області"
   },
   {
+   "w": "GB",
+   "n": 5,
+   "peak": 5,
+   "firstSeen": 1798883443233,
+   "lastSeen": 1798883443233,
+   "sample": "No players, no money and four months to form a GB team"
+  },
+  {
    "w": "FCC",
    "n": 2,
    "peak": 5,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "FCC схвалила план SpaceX вивести в космос до 1 мільйона супутників для дата-центрів"
   },
   {
@@ -198,7 +206,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796305839939,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "АНБ США, Apple, Google, OpenAI та ще п’ять ІТ-гігантів заявили про потребу терміново замінити системи шифрування через д"
   },
   {
@@ -206,7 +214,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796291441211,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Російський безпілотник упав біля посольства ФРН у Києві, загинули щонайменше четверо людей. Напередодні постраждала рези"
   },
   {
@@ -214,7 +222,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796723443468,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "У Кремлі та Мінфіні не стали коментувати ідею продовження повноважень голови ЦБ"
   },
   {
@@ -358,7 +366,7 @@
    "n": 4,
    "peak": 4,
    "firstSeen": 1798811438680,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "З 1 січня Євросоюз повністю відмовився від російського СПГ"
   },
   {
@@ -366,7 +374,7 @@
    "n": 2,
    "peak": 4,
    "firstSeen": 1798667063566,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Israel joining UNICEF board despite killing over 20,000 children"
   },
   {
@@ -374,7 +382,7 @@
    "n": 1,
    "peak": 4,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Кемерон погодив продовження контракту з MVP Джейка Пола"
   },
   {
@@ -382,7 +390,7 @@
    "n": 1,
    "peak": 4,
    "firstSeen": 1797961844589,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Toyota’s larger electric SUV went 268 miles on a charge, but these EVs went farther"
   },
   {
@@ -606,7 +614,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798811438680,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "France takes down ID and passport website as a precaution after hacks"
   },
   {
@@ -614,7 +622,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798797043187,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Real Madrid agree deal with Man Utd to sign 16-year-old JJ Gabriel"
   },
   {
@@ -622,7 +630,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798782669049,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Tornado hits LA as powerful storm upends California New Year celebrations"
   },
   {
@@ -630,7 +638,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798869040379,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Taipans coach stood down as NBL probes expletive-laden tirade at referee"
   },
   {
@@ -638,7 +646,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798869040379,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Manhunt under way in WA after woman dies and another hospitalised following alleged attack"
   },
   {
@@ -646,7 +654,7 @@
    "n": 2,
    "peak": 3,
    "firstSeen": 1798782669049,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Ute driver charged with murder after alleged hit-and-run that killed motorcyclist in NSW"
   },
   {
@@ -654,7 +662,7 @@
    "n": 2,
    "peak": 3,
    "firstSeen": 1797534389962,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Гант приголомшив Клейтона, а Серл випередив Сайкса в день драматичних подій на чемпіонаті світу з дартсу PDC"
   },
   {
@@ -662,7 +670,7 @@
    "n": 2,
    "peak": 3,
    "firstSeen": 1798760562484,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Експорт зброї перевищив довоєнні показники: секретар РНБО Клименко підбив підсумки 2026 року"
   },
   {
@@ -670,7 +678,7 @@
    "n": 1,
    "peak": 3,
    "firstSeen": 1797933047139,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "Iran war live: IRGC threatens to break US blockade ‘whenever we decide’"
   },
   {
@@ -678,23 +686,15 @@
    "n": 1,
    "peak": 3,
    "firstSeen": 1798725047366,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "NHS using private ambulance firms to respond to millions of 999 calls"
-  },
-  {
-   "w": "UNIFIL",
-   "n": 1,
-   "peak": 3,
-   "firstSeen": 1797683255676,
-   "lastSeen": 1798869040379,
-   "sample": "ООН схвалила виведення UNIFIL з Лівану після майже 50 років"
   },
   {
    "w": "WNBL",
    "n": 1,
    "peak": 3,
    "firstSeen": 1798760562484,
-   "lastSeen": 1798869040379,
+   "lastSeen": 1798883443233,
    "sample": "WNBL insists it is not affected by recent refereeing controversies"
   },
   {

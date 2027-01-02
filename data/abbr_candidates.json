@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T23:49:28.960Z",
+ "updated": "2027-01-02T05:50:40.379Z",
  "items": [
   {
    "w": "РДА",
@@ -14,7 +14,7 @@
    "n": 1,
    "peak": 13,
    "firstSeen": 1796305839939,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Уряд за 11 місяців залучив від продажу/обміну ОВДП майже ₴426 мільярдів - НБУ"
   },
   {
@@ -22,7 +22,7 @@
    "n": 4,
    "peak": 12,
    "firstSeen": 1796147455582,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Традицію Святвечора в Україні, Литві та Польщі внесли до списку ЮНЕСКО"
   },
   {
@@ -30,7 +30,7 @@
    "n": 1,
    "peak": 12,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Голова Футбольної асоціації мала підписати NDA, щоб ознайомитися з документами ФІФА щодо розпродажу квитків на чемпіонат"
   },
   {
@@ -94,7 +94,7 @@
    "n": 7,
    "peak": 7,
    "firstSeen": 1796028322788,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Рейтинг WTA. Світоліна та Костюк залишаються першій десятці, Ястремська повернулася у топ-100"
   },
   {
@@ -102,7 +102,7 @@
    "n": 3,
    "peak": 7,
    "firstSeen": 1797933047139,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "ВСУ поразили железнодорожную часть Крымского моста"
   },
   {
@@ -150,7 +150,7 @@
    "n": 2,
    "peak": 6,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Російський FPV-дрон атакував місію Червоного Хреста у Слов’янську"
   },
   {
@@ -190,7 +190,7 @@
    "n": 2,
    "peak": 5,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "FCC схвалила план SpaceX вивести в космос до 1 мільйона супутників для дата-центрів"
   },
   {
@@ -198,7 +198,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796305839939,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "АНБ США, Apple, Google, OpenAI та ще п’ять ІТ-гігантів заявили про потребу терміново замінити системи шифрування через д"
   },
   {
@@ -206,7 +206,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796291441211,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Російський безпілотник упав біля посольства ФРН у Києві, загинули щонайменше четверо людей. Напередодні постраждала рези"
   },
   {
@@ -214,7 +214,7 @@
    "n": 1,
    "peak": 5,
    "firstSeen": 1796723443468,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "У Кремлі та Мінфіні не стали коментувати ідею продовження повноважень голови ЦБ"
   },
   {
@@ -358,7 +358,7 @@
    "n": 4,
    "peak": 4,
    "firstSeen": 1798811438680,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "З 1 січня Євросоюз повністю відмовився від російського СПГ"
   },
   {
@@ -366,7 +366,7 @@
    "n": 2,
    "peak": 4,
    "firstSeen": 1798667063566,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Israel joining UNICEF board despite killing over 20,000 children"
   },
   {
@@ -374,7 +374,7 @@
    "n": 1,
    "peak": 4,
    "firstSeen": 1795639727811,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Кемерон погодив продовження контракту з MVP Джейка Пола"
   },
   {
@@ -382,7 +382,7 @@
    "n": 1,
    "peak": 4,
    "firstSeen": 1797961844589,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Toyota’s larger electric SUV went 268 miles on a charge, but these EVs went farther"
   },
   {
@@ -606,7 +606,7 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798811438680,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "France takes down ID and passport website as a precaution after hacks"
   },
   {
@@ -614,71 +614,87 @@
    "n": 3,
    "peak": 3,
    "firstSeen": 1798797043187,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Real Madrid agree deal with Man Utd to sign 16-year-old JJ Gabriel"
   },
   {
-   "w": "NSW",
+   "w": "LA",
    "n": 3,
    "peak": 3,
    "firstSeen": 1798782669049,
-   "lastSeen": 1798847368960,
-   "sample": "Ute driver charged with murder after alleged hit-and-run that killed motorcyclist in NSW"
+   "lastSeen": 1798869040379,
+   "sample": "Tornado hits LA as powerful storm upends California New Year celebrations"
   },
   {
-   "w": "LA",
+   "w": "NBL",
+   "n": 3,
+   "peak": 3,
+   "firstSeen": 1798869040379,
+   "lastSeen": 1798869040379,
+   "sample": "Taipans coach stood down as NBL probes expletive-laden tirade at referee"
+  },
+  {
+   "w": "WA",
+   "n": 3,
+   "peak": 3,
+   "firstSeen": 1798869040379,
+   "lastSeen": 1798869040379,
+   "sample": "Manhunt under way in WA after woman dies and another hospitalised following alleged attack"
+  },
+  {
+   "w": "NSW",
    "n": 2,
    "peak": 3,
    "firstSeen": 1798782669049,
-   "lastSeen": 1798847368960,
-   "sample": "Tornado hits LA as powerful storm upends California New Year celebrations"
+   "lastSeen": 1798869040379,
+   "sample": "Ute driver charged with murder after alleged hit-and-run that killed motorcyclist in NSW"
   },
   {
    "w": "PDC",
    "n": 2,
    "peak": 3,
    "firstSeen": 1797534389962,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Гант приголомшив Клейтона, а Серл випередив Сайкса в день драматичних подій на чемпіонаті світу з дартсу PDC"
-  },
-  {
-   "w": "UNIFIL",
-   "n": 2,
-   "peak": 3,
-   "firstSeen": 1797683255676,
-   "lastSeen": 1798847368960,
-   "sample": "ООН схвалила виведення UNIFIL з Лівану після майже 50 років"
   },
   {
    "w": "РНБО",
    "n": 2,
    "peak": 3,
    "firstSeen": 1798760562484,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "Експорт зброї перевищив довоєнні показники: секретар РНБО Клименко підбив підсумки 2026 року"
   },
   {
-   "w": "MP",
+   "w": "IRGC",
    "n": 1,
    "peak": 3,
-   "firstSeen": 1798055986362,
-   "lastSeen": 1798847368960,
-   "sample": "Independent MP pushes bill to kill off Hobart stadium"
+   "firstSeen": 1797933047139,
+   "lastSeen": 1798869040379,
+   "sample": "Iran war live: IRGC threatens to break US blockade ‘whenever we decide’"
   },
   {
    "w": "NHS",
    "n": 1,
    "peak": 3,
    "firstSeen": 1798725047366,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "NHS using private ambulance firms to respond to millions of 999 calls"
+  },
+  {
+   "w": "UNIFIL",
+   "n": 1,
+   "peak": 3,
+   "firstSeen": 1797683255676,
+   "lastSeen": 1798869040379,
+   "sample": "ООН схвалила виведення UNIFIL з Лівану після майже 50 років"
   },
   {
    "w": "WNBL",
    "n": 1,
    "peak": 3,
    "firstSeen": 1798760562484,
-   "lastSeen": 1798847368960,
+   "lastSeen": 1798869040379,
    "sample": "WNBL insists it is not affected by recent refereeing controversies"
   },
   {
@@ -834,14 +850,6 @@
    "sample": "Senegal secures $2 billion IMF bailout amid unpaid Olympic wages"
   },
   {
-   "w": "IRGC",
-   "n": 0,
-   "peak": 3,
-   "firstSeen": 1797933047139,
-   "lastSeen": 1798091446851,
-   "sample": "Iran war live: IRGC threatens to break US blockade ‘whenever we decide’"
-  },
-  {
    "w": "ISS",
    "n": 0,
    "peak": 3,
@@ -906,6 +914,14 @@
    "sample": "«Епіцентр-Подоляни» розгромив «Елору» в першому матчі чемпіонату MEVZA"
   },
   {
+   "w": "MP",
+   "n": 0,
+   "peak": 3,
+   "firstSeen": 1798055986362,
+   "lastSeen": 1798847368960,
+   "sample": "Independent MP pushes bill to kill off Hobart stadium"
+  },
+  {
    "w": "NCAP",
    "n": 0,
    "peak": 3,
@@ -944,22 +960,6 @@
    "firstSeen": 1796737849477,
    "lastSeen": 1797515442757,
    "sample": "Росія закупила компоненти NVIDIA на понад €100 млн попри санкції"
-  },
-  {
-   "w": "NZ",
-   "n": 0,
-   "peak": 3,
-   "firstSeen": 1798447597735,
-   "lastSeen": 1798782669049,
-   "sample": "Australia stumbles into untimely transition, with NZ poised to profit"
-  },
-  {
-   "w": "OSINT",
-   "n": 0,
-   "peak": 3,
-   "firstSeen": 1795712543275,
-   "lastSeen": 1798397760774,
-   "sample": "OSINT-аналітики повідомили про ураження командного пункту ракетної бригади РФ, яка запускає \"Іскандери\""
   }
  ]
 }
